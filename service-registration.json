@@ -18,7 +18,8 @@
       "telemetry_property": {
         "slug": "billing",
         "name": "Bill8:Billing Telemetry"
-      }
+      },
+      "exposure": "internal"
     }
   ]
 }
