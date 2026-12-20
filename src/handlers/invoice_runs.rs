@@ -207,7 +207,16 @@ pub async fn run_invoice_cycle(
         // Charge through the payments PUBLIC API (the
         // `bill8-billing-payments` M2M workload).
         if total > Decimal::ZERO {
-            match charge_invoice(&state, customer_id, total, &currency, invoice_id).await {
+            match charge_invoice(
+                &state,
+                a.env_id(),
+                customer_id,
+                total,
+                &currency,
+                invoice_id,
+            )
+            .await
+            {
                 Ok(_) => {
                     charged += 1;
                     // The payments-side consumer marks the invoice paid
@@ -253,6 +262,7 @@ pub async fn run_invoice_cycle(
 /// it against the registry map).
 async fn charge_invoice(
     state: &AppState,
+    env_id: Uuid,
     customer_id: Uuid,
     amount: Decimal,
     currency: &str,
@@ -263,6 +273,9 @@ async fn charge_invoice(
     };
     let resp = client
         .post(format!("{}/v1/charges", state.config.bill8_payments_url))
+        // The platform tenancy contract: payments resolves the tenant from
+        // the request, not from the platform-plane Host mapping.
+        .header("x-sentin8-target-env-id", env_id.to_string())
         .json(&serde_json::json!({
             "customer_id": customer_id,
             "payment_method_id": null,
@@ -460,7 +473,16 @@ pub async fn dunning_retry(
         let customer_id: Uuid = inv.get("customer_id");
         let amount: Decimal = inv.get("amount_due");
         let currency: String = inv.get("currency");
-        match charge_invoice(&state, customer_id, amount, &currency, invoice_id).await {
+        match charge_invoice(
+            &state,
+            a.env_id(),
+            customer_id,
+            amount,
+            &currency,
+            invoice_id,
+        )
+        .await
+        {
             Ok(_) => recovered += 1,
             Err(_) => {
                 // Count the attempt on the invoice itself (the ladder's
