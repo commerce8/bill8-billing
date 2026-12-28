@@ -113,7 +113,7 @@ pub fn routes(router: axum::Router<handlers::AppState>) -> axum::Router<handlers
             axum::routing::post(handlers::create_usage_record),
         )
         .route("/v1/invoices", get(handlers::list_invoices))
-        // Invoice runs + previews (BIL-6/12/14) + the Cron proxy-back ticks.
+        // Invoice runs + previews () + the Cron proxy-back ticks.
         .route(
             "/v1/internal/invoices/run",
             axum::routing::post(handlers::invoice_runs::run_invoice_cycle),
@@ -126,7 +126,7 @@ pub fn routes(router: axum::Router<handlers::AppState>) -> axum::Router<handlers
             "/v1/invoices/upcoming",
             get(handlers::invoice_runs::upcoming_invoice),
         )
-        // Billing richness (BIL-7/8/11/15/16).
+        // Billing richness ().
         .route(
             "/v1/coupons",
             axum::routing::post(handlers::billing_richness::create_coupon),

@@ -109,7 +109,7 @@ pub fn spawn_family_consumer<F, Fut>(
 /// `build_state`):
 ///
 /// - `payments` family, group `bill8:billing:invoice` - marks
-///   invoices paid when their charges succeed (BIL-6; recovery restores
+/// invoices paid when their charges succeed (recovery restores
 ///   the subscription to `active`).
 pub fn spawn_consumers(state: AppState) {
     let bus = state.bus_client.clone();

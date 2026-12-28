@@ -3,10 +3,10 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Bill8:Billing
 // SPDX-License-Identifier: Apache-2.0
 
-//! Billing richness handlers - coupons (BIL-7), credits (BIL-8),
-//! credit notes (BIL-15), tax rates (BIL-16), pause/resume (BIL-11),
-//! and the plan-change proration quote (BIL-14). Plus the
-//! `charge:succeeded` consumer (BIL-6) marking invoices paid.
+//! Billing richness handlers - coupons, credits,
+//! credit notes, tax rates, pause/resume,
+//! and the plan-change proration quote. Plus the
+//! `charge:succeeded` consumer marking invoices paid.
 
 use axum::extract::{Path, State};
 use axum::http::{HeaderMap, StatusCode};
@@ -22,7 +22,7 @@ use crate::auth;
 use crate::handlers::{emit_event, err_db, set_tenant_context, AppState};
 use crate::proration;
 
-// ── Coupons (BIL-7) ─────────────────────────────────────────────────────
+// ── Coupons ─────────────────────────────────────────────────────
 
 /// `POST /v1/coupons` - create a coupon (redemption-limit bounded).
 #[utoipa::path(
@@ -152,7 +152,7 @@ pub async fn redeem_coupon(
     ))
 }
 
-// ── Credits (BIL-8) ─────────────────────────────────────────────────────
+// ── Credits ─────────────────────────────────────────────────────
 
 /// `POST /v1/credits` - grant prepaid value to a customer.
 #[utoipa::path(
@@ -211,7 +211,7 @@ pub async fn create_credit(
     Ok(Json(serde_json::json!({ "credit_id": id })))
 }
 
-// ── Credit notes (BIL-15) ────────────────────────────────────────────────
+// ── Credit notes ────────────────────────────────────────────────
 
 /// `POST /v1/credit-notes` - issue an invoice-level adjustment, bounded
 /// by the invoice's paid amount (row-lock serialized - credit notes
@@ -347,7 +347,7 @@ pub async fn void_credit_note(
     Ok(Json(serde_json::json!({ "status": "void" })))
 }
 
-// ── Tax rates (BIL-16) ───────────────────────────────────────────────────
+// ── Tax rates ───────────────────────────────────────────────────
 
 /// `POST /v1/tax-rates` - configure a jurisdiction rate.
 #[utoipa::path(
@@ -400,7 +400,7 @@ pub async fn create_tax_rate(
     Ok(Json(serde_json::json!({ "tax_rate_id": id })))
 }
 
-// ── Pause / resume (BIL-11) ──────────────────────────────────────────────
+// ── Pause / resume ──────────────────────────────────────────────
 
 /// `POST /v1/subscriptions/{id}/pause` - pause billing (no invoices
 /// generated while paused; terminal-state guard applies).
@@ -459,7 +459,7 @@ pub async fn pause_subscription(
 }
 
 /// `POST /v1/subscriptions/{id}/resume` - resume with proration against
-/// the remaining cycle (cent-exact, BIL-4 math).
+/// the remaining cycle (cent-exact, math).
 #[utoipa::path(
     post,
     path = "/v1/subscriptions/{id}/resume",
@@ -534,7 +534,7 @@ pub async fn resume_subscription(
     ))
 }
 
-// ── Plan-change proration quote (BIL-14) ─────────────────────────────────
+// ── Plan-change proration quote ─────────────────────────────────
 
 /// Query params for the proration quote.
 #[derive(Debug, serde::Deserialize, utoipa::IntoParams)]
@@ -630,7 +630,7 @@ pub async fn proration_quote(
     })))
 }
 
-// ── Charge-succeeded consumer (BIL-6) ────────────────────────────────────
+// ── Charge-succeeded consumer ────────────────────────────────────
 
 /// Mark an invoice paid when its charge succeeds - invoked by the
 /// payments-side consumer wiring (the invoice's idempotency key links

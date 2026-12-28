@@ -149,7 +149,7 @@ CREATE TABLE IF NOT EXISTS billing.tax_rates (
 );
 CREATE INDEX IF NOT EXISTS idx_billing_tax_rates_env ON billing.tax_rates (env_id);
 
--- Dunning ladder configuration (BIL-12): data, not code. Each env row
+-- Dunning ladder configuration data, not code. Each env row
 -- sets the retry count + backoff seconds; exhaustion cancels the
 -- subscription (guarded terminal transition).
 CREATE TABLE IF NOT EXISTS billing.dunning_configs (

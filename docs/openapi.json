@@ -165,7 +165,7 @@
           "meta"
         ],
         "summary": "Health probe payload.",
-        "description": "Carries the binary's build identity (`version`/`build`, BUILDID-1) so\ncaptain's monitor populates `make status`'s VERSION column - the\nconsuming BINARY's identity, never a shared crate's (env!(\nCARGO_PKG_VERSION) here reported only the bare crate version with no\nbuild hash and no profile marker).",
+        "description": "Carries the binary's build identity (`version`/`build`) so\ncaptain's monitor populates `make status`'s VERSION column - the\nconsuming BINARY's identity, never a shared crate's (env!(\nCARGO_PKG_VERSION) here reported only the bare crate version with no\nbuild hash and no profile marker).",
         "operationId": "health",
         "responses": {
           "200": {
@@ -187,7 +187,7 @@
         "tags": [
           "billing"
         ],
-        "summary": "`POST /v1/internal/dunning/retry` - the dunning-ladder tick (BIL-12):\nre-charge past-due invoices on the configured schedule. The ladder\nis DATA (`dunning_configs` rows): count + backoff per env; after the\nfinal failure the subscription cancels (guarded terminal).",
+        "summary": "`POST /v1/internal/dunning/retry` - the dunning-ladder tick \nre-charge past-due invoices on the configured schedule. The ladder\nis DATA (`dunning_configs` rows): count + backoff per env; after the\nfinal failure the subscription cancels (guarded terminal).",
         "operationId": "dunning_retry",
         "responses": {
           "200": {
@@ -257,7 +257,7 @@
         "tags": [
           "billing"
         ],
-        "summary": "`GET /v1/invoices/upcoming` - the read-only upcoming-invoice preview\n(BIL-14): projects the next cycle's invoice for a subscription with\nZERO writes.",
+        "summary": "`GET /v1/invoices/upcoming` - the read-only upcoming-invoice preview\n projects the next cycle's invoice for a subscription with\nZERO writes.",
         "operationId": "upcoming_invoice",
         "parameters": [
           {
@@ -552,7 +552,7 @@
         "tags": [
           "billing"
         ],
-        "summary": "`POST /v1/subscriptions/{id}/resume` - resume with proration against\nthe remaining cycle (cent-exact, BIL-4 math).",
+        "summary": "`POST /v1/subscriptions/{id}/resume` - resume with proration against\nthe remaining cycle (cent-exact, math).",
         "operationId": "resume_subscription",
         "responses": {
           "200": {
